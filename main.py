@@ -1,7 +1,8 @@
-with open("Study_data.txt", "r+") as file:
+with open("Study_data.txt", "a+") as file:
+    file.seek(0)
     content = file.read()
     if (content == ""):
-        file.write("Subject | Topid | Status\n")
+        file.write("Subject | Topic | Status\n")
     else:
         print("The file already has data")       
 print("=======STUDY TRACKER=======\n")
