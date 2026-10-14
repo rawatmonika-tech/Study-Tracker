@@ -7,9 +7,10 @@ with open("Study_data.txt", "a+") as file:
         print("The file already has data")       
 print("=======STUDY TRACKER=======\n")
 while True:
-    print("1.Add a Study Record\n")
+    print("1. Add a Study Record\n")
     print("2. View Study Records\n")
-    print("3.Exit\n")
+    print("3. Search Study Records\n")
+    print("4. Exit\n")
     choice = input("Choose an option:\n")
     if choice == "1":
          Subject = input(" Subject: ")
@@ -24,10 +25,31 @@ while True:
             content = file.read()
             print("\n" + content)
     elif choice == "3":
-        print("Exit the Study Tracker")
-        break
+        search_term = input("Enter Subject, Topic and Status to search: ").strip() 
+        if search_term == "":
+            print("\nSearch Term cannot be empty.")
+        else:
+            found_match = False
+            with open("Study_data.txt", "r") as file:
+                for line in file:
+                    if line.startswith("Subject | Topic | Status"):
+                        continue
+                    
+                    if search_term.lower() in line.lower():
+                        print(line, end="")
+                        found_match = True
+                    # print(line, end="")
+                    # found_match = True
+            if not found_match:
+                print("\nNo matching record is found.")  
+    elif choice == "4":
+        print("Exiting Tracker.")
+        break                        
+    # elif choice == "3":
+    #     print("Exit the Study Tracker")
+    #     break
     else:
-        print("Invalid Option, Please choose 1, 2 or 3.")                
+        print("Invalid Option, Please choose 1, 2, 3 or 4.")                
 # Subject = input(" Subject: ")
 # Topic = input(" Topic: ")
 # Status = input(" Status: ")
