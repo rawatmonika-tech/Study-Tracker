@@ -13,9 +13,27 @@ while True:
     print("4. Exit\n")
     choice = input("Choose an option:\n")
     if choice == "1":
-         Subject = input(" Subject: ")
-         Topic = input(" Topic: ")
-         Status = input(" Status: ")
+         while True:
+             Subject = input("Subject: ").strip()
+             if Subject == "":
+                 print("Subject cannot be empty , please try again.")
+             else:
+                 break
+         while True:
+             Topic = input("Topic: ").strip()
+             if Topic == "":
+                 print("Topic cannot be empty, please try again.")
+             else:
+                 break
+         while True:
+             Status = input("Status: ").strip()
+             if Status == "":
+                 print("Status cannot be empty, please try again.")
+             else:
+                 break                      
+        #  Subject = input(" Subject: ")
+        #  Topic = input(" Topic: ")
+        #  Status = input(" Status: ")
          Record = f"{Subject} | {Topic} | {Status}"
          with open("Study_data.txt", "a") as file:
              file.write(Record +"\n")
