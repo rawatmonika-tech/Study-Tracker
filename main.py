@@ -10,8 +10,8 @@ while True:
     print("1. Add a Study Record\n")
     print("2. View Study Records\n")
     print("3. Search Study Records\n")
-    print("4. Update a Study Record\n")
-    print("5. Exit\n")
+    # print("4. Update a Study Record\n")
+    print("4. Exit\n")
     choice = input("Choose an option:\n")
     if choice == "1":
          while True:
@@ -61,19 +61,19 @@ while True:
                     # found_match = True
             if not found_match:
                 print("\nNo matching record is found.") 
-    elif choice == "4":
-        search_term = input("Enter  Subject, Topic and Status to find the record: ").strip()
-        if search_term == "":
-            print("\nSearch Term cannot be empty." )
-        else:
-            with open("Study_data.txt","r") as file:
-                record = file.readlines()
-            matches = []    
+    # elif choice == "4":
+    #     search_term = input("Enter  Subject, Topic and Status to find the record: ").strip()
+    #     if search_term == "":
+    #         print("\nSearch Term cannot be empty." )
+    #     else:
+    #         with open("Study_data.txt","r") as file:
+    #             record = file.readlines()
+    #         matches = []    
 
     
      
                      
-    elif choice == "5":
+    elif choice == "4":
         print("Exiting Tracker.")
         break                        
     # elif choice == "3":
